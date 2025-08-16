@@ -188,16 +188,14 @@ export default function CheckoutModal({
                   const mobileProducts = [
                     {
                       id: 'aimbot-location',
-                      name: 'Aimbot & Location Lock',
+                      name: 'Aimbot + Chams | Safe',
                       subscriptions: [
-                        // { duration: '7 Days', price: 399 },
-                        // { duration: '15 Days', price: 799 },
-                        { duration: '60 Days', price: 499 }
+                        { duration: '31 Days', price: 499 }
                       ]
                     },
                     {
                       id: 'aimbot-main-safe',
-                      name: 'Aimbot + ESP [ Main Id Safe ]',
+                      name: 'Aimbot + ESP | Safe',
                       subscriptions: [
                         { duration: '7 Days', price: 399 },
                         { duration: '15 Days', price: 799 },
