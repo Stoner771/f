@@ -1,0 +1,201 @@
+import { useState } from 'react';
+import { CheckoutData, OrderFormData } from '@/types';
+import qrCodeImage from '@assets/499_1755318983370.png';
+
+interface CheckoutModalProps {
+  isOpen: boolean;
+  checkoutData: CheckoutData | null;
+  isSubmitting: boolean;
+  onClose: () => void;
+  onSubmit: (formData: OrderFormData) => Promise<boolean>;
+}
+
+export default function CheckoutModal({ 
+  isOpen, 
+  checkoutData, 
+  isSubmitting, 
+  onClose, 
+  onSubmit 
+}: CheckoutModalProps) {
+  const [formData, setFormData] = useState<OrderFormData>({
+    name: '',
+    phone: '',
+    email: '',
+    screenshot: null
+  });
+
+  const [submitText, setSubmitText] = useState('Submit Order');
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    if (!formData.name || !formData.phone || !formData.email || !formData.screenshot) {
+      alert('Please fill all fields and upload payment screenshot');
+      return;
+    }
+    
+    // Basic email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(formData.email)) {
+      alert('Please enter a valid email address');
+      return;
+    }
+    
+    // Basic phone validation
+    const phoneRegex = /^\d{10,}$/;
+    if (!phoneRegex.test(formData.phone.replace(/\D/g, ''))) {
+      alert('Please enter a valid phone number (10+ digits)');
+      return;
+    }
+
+    setSubmitText('Processing...');
+    
+    const success = await onSubmit(formData);
+    
+    if (success) {
+      setSubmitText('Order Submitted Successfully! ✅');
+      setTimeout(() => {
+        alert('Order submitted successfully! We will contact you shortly for product delivery.');
+        onClose();
+        setFormData({ name: '', phone: '', email: '', screenshot: null });
+        setSubmitText('Submit Order');
+      }, 2000);
+    } else {
+      alert('Error submitting order. Please try again or contact support.');
+      setSubmitText('Submit Order');
+    }
+  };
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0] || null;
+    setFormData(prev => ({ ...prev, screenshot: file }));
+  };
+
+  if (!isOpen || !checkoutData) return null;
+
+  return (
+    <div 
+      className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+      onClick={(e) => e.target === e.currentTarget && onClose()}
+      data-testid="checkout-modal"
+    >
+      <div className="electric-border max-w-md w-full max-h-[90vh] overflow-y-auto">
+        <div className="electric-content p-6">
+          <div className="flex justify-between items-center mb-6">
+            <h3 className="text-2xl font-bold text-electric-blue" data-testid="checkout-title">Checkout</h3>
+            <button 
+              onClick={onClose}
+              className="text-gray-400 hover:text-white transition-colors"
+              data-testid="button-close-checkout"
+            >
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+
+          {/* Product Details */}
+          <div className="mb-6 p-4 bg-electric-blue/10 rounded-lg border border-electric-blue/30">
+            <h4 className="text-xl font-bold text-white mb-2" data-testid="checkout-product-name">
+              {checkoutData.productName}
+            </h4>
+            <div className="flex justify-between items-center">
+              <span className="text-gray-300" data-testid="checkout-duration">
+                {checkoutData.duration}
+              </span>
+              <span className="text-2xl font-bold text-electric-blue" data-testid="checkout-price">
+                ₹{checkoutData.price}
+              </span>
+            </div>
+          </div>
+
+          {/* Payment Instructions */}
+          <div className="mb-6 text-center">
+            <p className="text-gray-300 mb-4" data-testid="payment-instructions">
+              Scan the QR Code to pay ₹{checkoutData.price}. After payment, upload a screenshot and fill your details.
+            </p>
+            
+            {/* QR Code Display */}
+            <div className="electric-border mx-auto w-fit">
+              <div className="electric-content p-4">
+                <img 
+                  src={qrCodeImage} 
+                  alt="UPI Payment QR Code" 
+                  className="w-64 h-auto mx-auto rounded-lg"
+                  data-testid="qr-code-image"
+                />
+              </div>
+            </div>
+            
+            <p className="text-sm text-gray-400 mt-2">UPI Payments Only • azureforex7@okhdfcbank</p>
+          </div>
+
+          {/* Customer Details Form */}
+          <form onSubmit={handleSubmit} className="space-y-4" data-testid="checkout-form">
+            <div>
+              <label className="block text-sm font-semibold text-gray-300 mb-2">Name *</label>
+              <input 
+                type="text" 
+                required 
+                value={formData.name}
+                onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
+                className="w-full px-4 py-3 bg-dark-navy border border-electric-blue/30 rounded-lg text-white placeholder-gray-400 focus:border-electric-blue focus:outline-none focus:ring-2 focus:ring-electric-blue/20 transition-colors"
+                data-testid="input-name"
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-semibold text-gray-300 mb-2">Phone Number *</label>
+              <input 
+                type="tel" 
+                required 
+                value={formData.phone}
+                onChange={(e) => setFormData(prev => ({ ...prev, phone: e.target.value }))}
+                className="w-full px-4 py-3 bg-dark-navy border border-electric-blue/30 rounded-lg text-white placeholder-gray-400 focus:border-electric-blue focus:outline-none focus:ring-2 focus:ring-electric-blue/20 transition-colors"
+                data-testid="input-phone"
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-semibold text-gray-300 mb-2">Email *</label>
+              <input 
+                type="email" 
+                required 
+                value={formData.email}
+                onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
+                className="w-full px-4 py-3 bg-dark-navy border border-electric-blue/30 rounded-lg text-white placeholder-gray-400 focus:border-electric-blue focus:outline-none focus:ring-2 focus:ring-electric-blue/20 transition-colors"
+                data-testid="input-email"
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-semibold text-gray-300 mb-2">Payment Screenshot *</label>
+              <input 
+                type="file" 
+                accept="image/*" 
+                required 
+                onChange={handleFileChange}
+                className="w-full px-4 py-3 bg-dark-navy border border-electric-blue/30 rounded-lg text-white file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-electric-blue file:text-white hover:file:bg-electric-cyan focus:border-electric-blue focus:outline-none focus:ring-2 focus:ring-electric-blue/20 transition-colors"
+                data-testid="input-screenshot"
+              />
+              <p className="text-xs text-gray-400 mt-1">Upload screenshot of your payment confirmation</p>
+            </div>
+
+            {/* Submit Button */}
+            <button 
+              type="submit" 
+              disabled={isSubmitting}
+              className="w-full bg-gradient-to-r from-electric-blue to-electric-cyan hover:from-electric-cyan hover:to-electric-blue text-white font-bold py-4 px-6 rounded-full transition-all duration-300 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"
+              data-testid="button-submit-order"
+            >
+              <svg className="w-4 h-4 inline mr-2" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"/>
+              </svg>
+              <span data-testid="submit-text">{submitText}</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  );
+}

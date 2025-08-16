@@ -1,0 +1,178 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(222, 84%, 5%);
+  --foreground: hsl(210, 40%, 98%);
+  --card: hsl(222, 84%, 5%);
+  --card-foreground: hsl(210, 40%, 98%);
+  --popover: hsl(222, 84%, 5%);
+  --popover-foreground: hsl(210, 40%, 98%);
+  --primary: hsl(199, 89%, 48%);
+  --primary-foreground: hsl(210, 40%, 98%);
+  --secondary: hsl(217, 32%, 17%);
+  --secondary-foreground: hsl(210, 40%, 98%);
+  --muted: hsl(217, 32%, 17%);
+  --muted-foreground: hsl(215, 20%, 65%);
+  --accent: hsl(217, 32%, 17%);
+  --accent-foreground: hsl(210, 40%, 98%);
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(210, 40%, 98%);
+  --border: hsl(217, 32%, 17%);
+  --input: hsl(217, 32%, 17%);
+  --ring: hsl(199, 89%, 48%);
+  --electric-blue: hsl(199, 89%, 48%);
+  --electric-cyan: hsl(188, 78%, 41%);
+  --electric-sky: hsl(204, 94%, 44%);
+  --dark-navy: hsl(222, 84%, 5%);
+  --rich-black: hsl(217, 91%, 2%);
+  --dark-slate: hsl(215, 28%, 17%);
+  --electric-glow: hsla(199, 89%, 48%, 0.3);
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: 'Fira Code', monospace;
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: hsl(222, 84%, 5%);
+  --foreground: hsl(210, 40%, 98%);
+  --card: hsl(222, 84%, 5%);
+  --card-foreground: hsl(210, 40%, 98%);
+  --popover: hsl(222, 84%, 5%);
+  --popover-foreground: hsl(210, 40%, 98%);
+  --primary: hsl(199, 89%, 48%);
+  --primary-foreground: hsl(210, 40%, 98%);
+  --secondary: hsl(217, 32%, 17%);
+  --secondary-foreground: hsl(210, 40%, 98%);
+  --muted: hsl(217, 32%, 17%);
+  --muted-foreground: hsl(215, 20%, 65%);
+  --accent: hsl(217, 32%, 17%);
+  --accent-foreground: hsl(210, 40%, 98%);
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(210, 40%, 98%);
+  --border: hsl(217, 32%, 17%);
+  --input: hsl(217, 32%, 17%);
+  --ring: hsl(199, 89%, 48%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background: linear-gradient(135deg, hsl(217, 91%, 2%) 0%, hsl(222, 84%, 5%) 50%, hsl(215, 28%, 17%) 100%);
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .electric-border {
+    @apply relative overflow-hidden rounded-xl;
+    background: linear-gradient(45deg, var(--electric-blue), var(--electric-cyan));
+    padding: 2px;
+  }
+  
+  .electric-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(45deg, var(--electric-blue), var(--electric-cyan), var(--electric-blue));
+    animation: lightning 3s linear infinite;
+  }
+  
+  .electric-content {
+    @apply bg-dark-navy rounded-lg relative z-10 h-full;
+  }
+  
+  .electric-card {
+    @apply bg-gradient-to-br from-dark-slate/90 to-dark-navy/70 border border-electric-blue/30 rounded-xl transition-all duration-300;
+  }
+  
+  .electric-card:hover {
+    @apply border-electric-blue shadow-[0_0_30px_rgba(14,165,233,0.4)] transform -translate-y-2;
+  }
+  
+  .hero-bg {
+    background: radial-gradient(ellipse at center, var(--electric-glow) 0%, hsla(217, 91%, 2%, 0.8) 70%);
+  }
+  
+  .video-glow {
+    box-shadow: 0 0 50px var(--electric-glow);
+  }
+  
+  .lightning-bg {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .lightning-bg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, var(--electric-glow), transparent);
+    animation: lightning-sweep 8s ease-in-out infinite;
+  }
+}
+
+@layer utilities {
+  .animate-electric-pulse {
+    animation: electric-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+  
+  .animate-lightning {
+    animation: lightning 3s ease-in-out infinite;
+  }
+  
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+}
+
+@keyframes electric-pulse {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 20px var(--electric-blue), 0 0 40px var(--electric-blue), 0 0 80px var(--electric-blue);
+  }
+  50% {
+    opacity: 0.7;
+    box-shadow: 0 0 10px var(--electric-blue), 0 0 20px var(--electric-blue), 0 0 40px var(--electric-blue);
+  }
+}
+
+@keyframes glow {
+  from {
+    text-shadow: 0 0 20px var(--electric-blue), 0 0 30px var(--electric-blue), 0 0 40px var(--electric-blue);
+  }
+  to {
+    text-shadow: 0 0 30px var(--electric-blue), 0 0 50px var(--electric-blue), 0 0 70px var(--electric-blue);
+  }
+}
+
+@keyframes lightning {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+@keyframes lightning-sweep {
+  0% { left: -100%; }
+  50% { left: 100%; }
+  100% { left: -100%; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
