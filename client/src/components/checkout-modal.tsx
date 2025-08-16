@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { CheckoutData, OrderFormData } from '@/types';
+import { useToast } from '@/hooks/use-toast';
 import qr299 from '@assets/299-Photoroom_1755324148525.png';
 import qr399 from '@assets/399-Photoroom_1755324148527.png';
 import qr499 from '@assets/499_1755324148527.png';
@@ -36,6 +37,7 @@ export default function CheckoutModal({
 
   const [selectedPlan, setSelectedPlan] = useState<{duration: string, price: number} | null>(null);
   const [submitText, setSubmitText] = useState('Submit Order');
+  const { toast } = useToast();
 
   // QR Code mapping based on price
   const getQRCode = (price: number) => {
@@ -107,15 +109,23 @@ export default function CheckoutModal({
     
     if (success) {
       setSubmitText('Order Submitted Successfully! ✅');
+      toast({
+        title: "Order Submitted Successfully! ✅",
+        description: "We will contact you shortly for product delivery.",
+        variant: "default",
+      });
       setTimeout(() => {
-        alert('Order submitted successfully! We will contact you shortly for product delivery.');
         onClose();
         setFormData({ name: '', phone: '', email: '', screenshot: null });
         setSelectedPlan(null);
         setSubmitText('Submit Order');
       }, 2000);
     } else {
-      alert('Error submitting order. Please try again or contact support.');
+      toast({
+        title: "Error submitting order",
+        description: "Please try again or contact support.",
+        variant: "destructive",
+      });
       setSubmitText('Submit Order');
     }
   };
