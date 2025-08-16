@@ -71,7 +71,7 @@ export function useCheckout() {
             }
           })
         }],
-        content: `**New Order Alert!** 🚨\n\`\`\`Product: ${checkoutData.productName}\nPlan: ${actualDuration}\nAmount: ₹${actualPrice}\nCustomer: ${formData.name}\`\`\``
+        content: `<@1233107669980549253> **New Order Alert!** 🚨\n\`\`\`Product: ${checkoutData.productName}\nPlan: ${actualDuration}\nAmount: ₹${actualPrice}\nCustomer: ${formData.name}\`\`\``
       };
 
       // Send to Discord webhook with file upload
