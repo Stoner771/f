@@ -26,6 +26,10 @@ export interface OrderFormData {
   phone: string;
   email: string;
   screenshot: File | null;
+  selectedPlan?: {
+    duration: string;
+    price: number;
+  };
 }
 
 export interface DiscordWebhookPayload {

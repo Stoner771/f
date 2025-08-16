@@ -72,40 +72,54 @@ export default function CheckoutModal({
     e.preventDefault();
     
     if (!selectedPlan) {
-      alert('Please select a subscription plan');
+      toast({
+        title: "Plan Required",
+        description: "Please select a subscription plan to continue.",
+        variant: "destructive",
+      });
       return;
     }
     
     if (!formData.name || !formData.phone || !formData.email || !formData.screenshot) {
-      alert('Please fill all fields and upload payment screenshot');
+      toast({
+        title: "Missing Information",
+        description: "Please fill all fields and upload payment screenshot.",
+        variant: "destructive",
+      });
       return;
     }
     
     // Basic email validation
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(formData.email)) {
-      alert('Please enter a valid email address');
+      toast({
+        title: "Invalid Email",
+        description: "Please enter a valid email address.",
+        variant: "destructive",
+      });
       return;
     }
     
     // Basic phone validation
     const phoneRegex = /^\d{10,}$/;
     if (!phoneRegex.test(formData.phone.replace(/\D/g, ''))) {
-      alert('Please enter a valid phone number (10+ digits)');
+      toast({
+        title: "Invalid Phone",
+        description: "Please enter a valid phone number (10+ digits).",
+        variant: "destructive",
+      });
       return;
     }
 
     setSubmitText('Processing...');
     
-    // Create modified checkout data with selected plan
-    const modifiedCheckoutData = {
-      ...checkoutData,
-      selectedSubscription: selectedPlan,
-      price: selectedPlan.price,
-      duration: selectedPlan.duration
+    // Create modified form data with selected plan info
+    const formDataWithPlan = {
+      ...formData,
+      selectedPlan: selectedPlan
     };
     
-    const success = await onSubmit(formData);
+    const success = await onSubmit(formDataWithPlan);
     
     if (success) {
       setSubmitText('Order Submitted Successfully! ✅');

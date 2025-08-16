@@ -18,15 +18,16 @@ export function useCheckout() {
     document.body.style.overflow = 'auto';
   };
 
-  const submitOrder = async (formData: OrderFormData): Promise<boolean> => {
+  const submitOrder = async (formData: OrderFormData & { selectedPlan?: {duration: string, price: number} }): Promise<boolean> => {
     if (!checkoutData) return false;
 
     setIsSubmitting(true);
 
     try {
-      // Prepare Discord webhook payload
-      const actualPrice = checkoutData.selectedSubscription?.price || checkoutData.price;
-      const actualDuration = checkoutData.selectedSubscription?.duration || checkoutData.duration;
+      // Prepare Discord webhook payload - use selected plan from form data if available
+      const selectedPlan = formData.selectedPlan || checkoutData.selectedSubscription;
+      const actualPrice = selectedPlan?.price || checkoutData.price;
+      const actualDuration = selectedPlan?.duration || checkoutData.duration;
 
       // Convert file to base64 for Discord attachment
       let imageAttachment = null;
