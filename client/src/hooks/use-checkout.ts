@@ -27,8 +27,29 @@ export function useCheckout() {
       // Prepare Discord webhook payload
       const actualPrice = checkoutData.selectedSubscription?.price || checkoutData.price;
       const actualDuration = checkoutData.selectedSubscription?.duration || checkoutData.duration;
-      
-      const webhookData: DiscordWebhookPayload = {
+
+      // Convert file to base64 for Discord attachment
+      let imageAttachment = null;
+      if (formData.screenshot) {
+        const base64 = await new Promise<string>((resolve) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const result = reader.result as string;
+            // Remove data URL prefix to get just the base64
+            const base64Data = result.split(',')[1];
+            resolve(base64Data);
+          };
+          reader.readAsDataURL(formData.screenshot!);
+        });
+
+        imageAttachment = {
+          filename: `payment_screenshot_${Date.now()}.${formData.screenshot.type.split('/')[1]}`,
+          content_type: formData.screenshot.type,
+          data: base64
+        };
+      }
+
+      const webhookData: any = {
         embeds: [{
           title: "🛒 New Order Received",
           color: 0x0EA5E9, // Electric blue color
@@ -43,26 +64,50 @@ export function useCheckout() {
           timestamp: new Date().toISOString(),
           footer: {
             text: "AZRON Cheats Order System"
-          }
+          },
+          ...(imageAttachment && {
+            image: {
+              url: `attachment://${imageAttachment.filename}`
+            }
+          })
         }],
         content: `**New Order Alert!** 🚨\n\`\`\`Product: ${checkoutData.productName}\nPlan: ${actualDuration}\nAmount: ₹${actualPrice}\nCustomer: ${formData.name}\`\`\``
       };
 
-      // Send to Discord webhook
+      // Send to Discord webhook with file upload
       const webhookUrl = 'https://discord.com/api/webhooks/1406133539992506398/tOHFo3_raBARGYPzT9xITJqzfOWL9tx9UBOgScflwQxeYs3LJsYtt9zOz3BYvBTUlr1A';
-      
-      const response = await fetch(webhookUrl, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(webhookData)
-      });
 
-      if (response.ok) {
-        return true;
+      if (imageAttachment) {
+        // Use FormData for file upload
+        const formDataPayload = new FormData();
+        formDataPayload.append('payload_json', JSON.stringify(webhookData));
+        formDataPayload.append('file', formData.screenshot!, imageAttachment.filename);
+
+        const response = await fetch(webhookUrl, {
+          method: 'POST',
+          body: formDataPayload
+        });
+
+        if (response.ok) {
+          return true;
+        } else {
+          throw new Error('Failed to submit order with file');
+        }
       } else {
-        throw new Error('Failed to submit order');
+        // Send without file
+        const response = await fetch(webhookUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(webhookData)
+        });
+
+        if (response.ok) {
+          return true;
+        } else {
+          throw new Error('Failed to submit order');
+        }
       }
     } catch (error) {
       console.error('Error submitting order:', error);
