@@ -24,23 +24,24 @@ export default function Hero() {
             Safe, reliable, and constantly updated.
           </p>
           
-          {/* Hero Video Placeholder */}
+          {/* Hero Video */}
           <div className="mb-8 max-w-4xl mx-auto">
             <div className="electric-border">
               <div className="electric-content p-4">
                 <div className="aspect-video bg-gradient-to-br from-electric-blue/20 to-electric-cyan/20 rounded-lg flex items-center justify-center video-glow">
-                  <div className="text-center">
-                    <svg className="w-16 h-16 text-electric-blue mb-4 mx-auto" fill="currentColor" viewBox="0 0 20 20">
-                      <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/>
-                    </svg>
-                    <p className="text-xl font-semibold text-electric-blue" data-testid="video-placeholder">AZRON Overview Video</p>
-                    <p className="text-gray-400">Coming Soon</p>
-                  </div>
+                  <iframe
+                    className="w-full h-full rounded-lg"
+                    src="https://www.youtube.com/embed/ECglRbopSnc?si=YPdxa5Y2JM74z6fV"
+                    title="AZRON Overview Video"
+                    frameBorder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                  ></iframe>
                 </div>
               </div>
             </div>
           </div>
-
+          
           <button 
             onClick={scrollToProducts}
             className="bg-gradient-to-r from-electric-blue to-electric-cyan hover:from-electric-cyan hover:to-electric-blue text-white font-bold py-4 px-12 rounded-full text-lg transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-electric-blue/50 animate-electric-pulse"

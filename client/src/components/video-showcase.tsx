@@ -96,6 +96,7 @@ export default function VideoShowcase() {
         </div>
       </div>
       </div>
+      </div>
 
       
       {/* Electric divider */}

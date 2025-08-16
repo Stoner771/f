@@ -12,7 +12,8 @@ const mobileProducts: Product[] = [
     duration: '60 Days',
     category: 'mobile',
     features: [
-      'Works in selected location',
+      'Aimbot + Adjustable FOV',
+      'Chams (3D)',
       'Stable & Safe',
       'Main ID Safe',
       'No-Root Needed'
