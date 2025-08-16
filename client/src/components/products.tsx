@@ -7,9 +7,9 @@ interface ProductsProps {
 const mobileProducts: Product[] = [
   {
     id: 'aimbot-location',
-    name: 'Aimbot & Location Lock',
+    name: 'Aimbot + Chams | Safe',
     price: 499,
-    duration: '2 Months',
+    duration: '60 Days',
     category: 'mobile',
     features: [
       'Works in selected location',
@@ -18,14 +18,14 @@ const mobileProducts: Product[] = [
       'No-Root Needed'
     ],
     subscriptions: [
-      { duration: '7 Days', price: 399 },
-      { duration: '15 Days', price: 799 },
+      // { duration: '7 Days', price: 399 },
+      // { duration: '15 Days', price: 799 },
       { duration: '31 Days', price: 499 }
     ]
   },
   {
     id: 'aimbot-main-safe',
-    name: 'Aimbot Pack Main ID Safe',
+    name: 'Aimbot + ESP | Safe',
     price: 1499,
     duration: '31 Days',
     category: 'mobile',
@@ -33,6 +33,7 @@ const mobileProducts: Product[] = [
       'Aimbot + Adjustable FOV',
       'ESP (Enemies)',
       'Anti-Ban',
+      'Main ID Safe',
       'No-Root Needed'
     ],
     subscriptions: [
@@ -52,7 +53,8 @@ const mobileProducts: Product[] = [
       'Speed Hack',
       'ESP (Full Visibility)',
       'Anti-Ban',
-      'No-Root Needed'
+      'No-Root Needed',
+      'Second Id Safe'
     ],
     subscriptions: [
       { duration: '7 Days', price: 399 },

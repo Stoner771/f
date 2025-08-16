@@ -176,14 +176,14 @@ export default function CheckoutModal({
                       id: 'aimbot-location',
                       name: 'Aimbot & Location Lock',
                       subscriptions: [
-                        { duration: '7 Days', price: 399 },
-                        { duration: '15 Days', price: 799 },
-                        { duration: '31 Days', price: 499 }
+                        // { duration: '7 Days', price: 399 },
+                        // { duration: '15 Days', price: 799 },
+                        { duration: '60 Days', price: 499 }
                       ]
                     },
                     {
                       id: 'aimbot-main-safe',
-                      name: 'Aimbot Pack Main ID Safe',
+                      name: 'Aimbot + ESP [ Main Id Safe ]',
                       subscriptions: [
                         { duration: '7 Days', price: 399 },
                         { duration: '15 Days', price: 799 },
