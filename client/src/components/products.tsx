@@ -81,7 +81,7 @@ const pcProducts: Product[] = [
   },
   {
     id: 'external-panel',
-    name: 'AZRON External Panel',
+    name: 'AZRON External',
     price: 999,
     duration: '31 Days',
     category: 'pc',
@@ -101,7 +101,7 @@ const pcProducts: Product[] = [
   },
   {
     id: 'combo-panel',
-    name: 'AZRON Combo Panel',
+    name: 'AZRON Combo',
     price: 999,
     duration: '31 Days',
     category: 'pc',
@@ -114,10 +114,10 @@ const pcProducts: Product[] = [
       'Streamer Mode'
     ],
     subscriptions: [
-      { duration: '7 Days', price: 299 },
-      { duration: '15 Days', price: 499 },
-      { duration: '31 Days', price: 999 },
-      { duration: 'Lifetime', price: 1999 }
+      { duration: '7 Days', price: 499 },
+      { duration: '15 Days', price: 999 },
+      { duration: '31 Days', price: 1999 },
+      { duration: 'Lifetime', price: 4999 }
     ]
   }
 ];
