@@ -1,16 +1,16 @@
 import { useState } from 'react';
 import { CheckoutData, OrderFormData } from '@/types';
 import { useToast } from '@/hooks/use-toast';
-import qr299 from '@assets/qr-299.png';
-import qr399 from '@assets/qr-399.png';
-import qr499 from '@assets/qr-499.png';
-import qr799 from '@assets/qr-799.png';
-import qr999 from '@assets/qr-999.png';
-import qr1299 from '@assets/qr-1299.png';
-import qr1499 from '@assets/qr-1499.png';
-import qr1999 from '@assets/qr-1999.png';
-import qr2499 from '@assets/qr-2499.png';
-import qr2999 from '@assets/qr-2999.png';
+import qr299 from '@/assets/qr-299.png';
+import qr399 from '@/assets/qr-399.png';
+import qr499 from '@/assets/qr-499.png';
+import qr799 from '@/assets/qr-799.png';
+import qr999 from '@/assets/qr-999.png';
+import qr1299 from '@/assets/qr-1299.png';
+import qr1499 from '@/assets/qr-1499.png';
+import qr1999 from '@/assets/qr-1999.png';
+import qr2499 from '@/assets/qr-2499.png';
+import qr2999 from '@/assets/qr-2999.png';
 
 interface CheckoutModalProps {
   isOpen: boolean;
