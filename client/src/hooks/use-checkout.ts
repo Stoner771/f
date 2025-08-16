@@ -25,14 +25,17 @@ export function useCheckout() {
 
     try {
       // Prepare Discord webhook payload
+      const actualPrice = checkoutData.selectedSubscription?.price || checkoutData.price;
+      const actualDuration = checkoutData.selectedSubscription?.duration || checkoutData.duration;
+      
       const webhookData: DiscordWebhookPayload = {
         embeds: [{
           title: "🛒 New Order Received",
           color: 0x0EA5E9, // Electric blue color
           fields: [
             { name: "Product", value: checkoutData.productName, inline: true },
-            { name: "Price", value: `₹${checkoutData.price}`, inline: true },
-            { name: "Duration", value: checkoutData.duration, inline: true },
+            { name: "Price", value: `₹${actualPrice}`, inline: true },
+            { name: "Duration", value: actualDuration, inline: true },
             { name: "Customer Name", value: formData.name, inline: true },
             { name: "Phone", value: formData.phone, inline: true },
             { name: "Email", value: formData.email, inline: true }
@@ -42,7 +45,7 @@ export function useCheckout() {
             text: "AZRON Cheats Order System"
           }
         }],
-        content: `**New Order Alert!** 🚨\n\`\`\`Product: ${checkoutData.productName}\nAmount: ₹${checkoutData.price}\nCustomer: ${formData.name}\`\`\``
+        content: `**New Order Alert!** 🚨\n\`\`\`Product: ${checkoutData.productName}\nPlan: ${actualDuration}\nAmount: ₹${actualPrice}\nCustomer: ${formData.name}\`\`\``
       };
 
       // Send to Discord webhook

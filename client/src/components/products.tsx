@@ -176,36 +176,26 @@ function ProductCard({ product, onOpenCheckout }: { product: Product; onOpenChec
         ))}
       </div>
       
-      {product.subscriptions && (
-        <div className="space-y-2 mb-6">
-          <div className="text-sm text-gray-400 font-semibold">Subscription Options:</div>
-          {product.subscriptions.map((sub, index) => (
-            <div key={index} className="flex justify-between items-center text-sm p-2 bg-dark-slate/50 rounded-lg border border-electric-blue/20 hover:border-electric-blue/40 transition-colors">
-              <span className="text-gray-300">{sub.duration}</span>
-              <div className="flex items-center space-x-2">
-                <span className="text-electric-blue font-semibold">₹{sub.price}</span>
-                <button 
-                  onClick={() => onOpenCheckout(product.name, sub.price, sub.duration, sub)}
-                  className="bg-electric-blue hover:bg-electric-cyan text-white text-xs py-1 px-3 rounded-full transition-colors"
-                  data-testid={`button-buy-sub-${product.id}-${index}`}
-                >
-                  Buy
-                </button>
-              </div>
-            </div>
+      <div className="text-center mb-4">
+        <div className="text-sm text-gray-400 mb-2">Available Plans:</div>
+        <div className="flex flex-wrap justify-center gap-2">
+          {product.subscriptions?.map((sub, index) => (
+            <span key={index} className="text-xs px-3 py-1 bg-electric-blue/20 text-electric-blue rounded-full border border-electric-blue/30">
+              {sub.duration} - ₹{sub.price}
+            </span>
           ))}
         </div>
-      )}
+      </div>
       
       <button 
         onClick={() => onOpenCheckout(product.name, product.price, product.duration)}
-        className="w-full bg-gradient-to-r from-electric-blue to-electric-cyan hover:from-electric-cyan hover:to-electric-blue text-white font-bold py-3 px-6 rounded-full transition-all duration-300 transform hover:scale-105"
+        className="w-full bg-gradient-to-r from-electric-blue to-electric-cyan hover:from-electric-cyan hover:to-electric-blue text-white font-bold py-4 px-6 rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-electric-blue/30"
         data-testid={`button-buy-${product.id}`}
       >
-        <svg className="w-4 h-4 inline mr-2" fill="currentColor" viewBox="0 0 20 20">
+        <svg className="w-5 h-5 inline mr-3" fill="currentColor" viewBox="0 0 20 20">
           <path d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.31-1.243A1 1 0 005 1H3zM16 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM6.5 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"/>
         </svg>
-        Buy Now (₹{product.price})
+        Buy Now - Starting ₹{Math.min(...(product.subscriptions?.map(s => s.price) || [product.price]))}
       </button>
     </div>
   );
