@@ -1,17 +1,16 @@
 import { useState } from 'react';
 import { CheckoutData, OrderFormData } from '@/types';
 import { useToast } from '@/hooks/use-toast';
-import qr299 from '@assets/299-Photoroom_1755324148525.png';
-import qr399 from '@assets/399-Photoroom_1755324148527.png';
-import qr499 from '@assets/499_1755324148527.png';
-import qr699 from '@assets/699-Photoroom_1755324148528.png';
-import qr799 from '@assets/799-Photoroom_1755324148529.png';
-import qr999 from '@assets/999-Photoroom_1755324148529.png';
-import qr1299 from '@assets/1299-Photoroom_1755324148530.png';
-import qr1499 from '@assets/1499-Photoroom_1755324148530.png';
-import qr1999 from '@assets/1999-Photoroom_1755324148531.png';
-import qr4999 from '@assets/4999-Photoroom_1755324148531.png';
-import qr5999 from '@assets/5999-Photoroom_1755324148532.png';
+import qr299 from '@assets/qr-299.png';
+import qr399 from '@assets/qr-399.png';
+import qr499 from '@assets/qr-499.png';
+import qr799 from '@assets/qr-799.png';
+import qr999 from '@assets/qr-999.png';
+import qr1299 from '@assets/qr-1299.png';
+import qr1499 from '@assets/qr-1499.png';
+import qr1999 from '@assets/qr-1999.png';
+import qr2499 from '@assets/qr-2499.png';
+import qr2999 from '@assets/qr-2999.png';
 
 interface CheckoutModalProps {
   isOpen: boolean;
@@ -45,14 +44,13 @@ export default function CheckoutModal({
       299: qr299,
       399: qr399,
       499: qr499,
-      699: qr699,
       799: qr799,
       999: qr999,
       1299: qr1299,
       1499: qr1499,
       1999: qr1999,
-      4999: qr4999,
-      5999: qr5999
+      2499: qr2499,
+      2999: qr2999
     };
     return qrMap[price] || qr499; // Default to 499 if price not found
   };
@@ -190,7 +188,9 @@ export default function CheckoutModal({
                       id: 'aimbot-location',
                       name: 'Aimbot + Chams | Safe',
                       subscriptions: [
-                        { duration: '31 Days', price: 499 }
+                        { duration: '7 Days', price: 299 },
+                        { duration: '15 Days', price: 499 },
+                        { duration: '31 Days', price: 799 }
                       ]
                     },
                     {
@@ -199,16 +199,18 @@ export default function CheckoutModal({
                       subscriptions: [
                         { duration: '7 Days', price: 399 },
                         { duration: '15 Days', price: 799 },
-                        { duration: '31 Days', price: 1499 }
+                        { duration: '31 Days', price: 1299 },
+                        { duration: '60 Days', price: 1999 }
                       ]
                     },
                     {
                       id: 'aimkill-pack',
                       name: 'AimKill Pack',
                       subscriptions: [
-                        { duration: '7 Days', price: 399 },
-                        { duration: '15 Days', price: 799 },
-                        { duration: '31 Days', price: 1999 }
+                        { duration: '7 Days', price: 499 },
+                        { duration: '15 Days', price: 999 },
+                        { duration: '31 Days', price: 1499 },
+                        { duration: '60 Days', price: 2499 }
                       ]
                     }
                   ];
@@ -218,9 +220,10 @@ export default function CheckoutModal({
                       id: 'emulator-bypass',
                       name: 'AZRON Emulator Bypass',
                       subscriptions: [
-                        { duration: '7 Days', price: 399 },
-                        { duration: '15 Days', price: 799 },
-                        { duration: '31 Days', price: 1999 }
+                        { duration: '7 Days', price: 499 },
+                        { duration: '15 Days', price: 999 },
+                        { duration: '31 Days', price: 1499 },
+                        { duration: '60 Days', price: 2499 }
                       ]
                     },
                     {
@@ -229,16 +232,18 @@ export default function CheckoutModal({
                       subscriptions: [
                         { duration: '7 Days', price: 399 },
                         { duration: '15 Days', price: 799 },
-                        { duration: '31 Days', price: 999 }
+                        { duration: '31 Days', price: 1299 },
+                        { duration: '60 Days', price: 1999 }
                       ]
                     },
                     {
                       id: 'combo-panel',
                       name: 'AZRON Combo',
                       subscriptions: [
-                        { duration: '7 Days', price: 399 },
-                        { duration: '15 Days', price: 799 },
-                        { duration: '31 Days', price: 1999 }
+                        { duration: '7 Days', price: 799 },
+                        { duration: '15 Days', price: 1299 },
+                        { duration: '31 Days', price: 1999 },
+                        { duration: '60 Days', price: 2999 }
                       ]
                     }
                   ];

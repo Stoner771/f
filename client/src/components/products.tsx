@@ -8,8 +8,8 @@ const mobileProducts: Product[] = [
   {
     id: 'aimbot-location',
     name: 'Aimbot + Chams | Safe',
-    price: 499,
-    duration: '60 Days',
+    price: 299,
+    duration: '7 Days',
     category: 'mobile',
     features: [
       'Aimbot + Adjustable FOV',
@@ -19,16 +19,16 @@ const mobileProducts: Product[] = [
       'No-Root Needed'
     ],
     subscriptions: [
-      // { duration: '7 Days', price: 399 },
-      // { duration: '15 Days', price: 799 },
-      { duration: '31 Days', price: 499 }
+      { duration: '7 Days', price: 299 },
+      { duration: '15 Days', price: 499 },
+      { duration: '31 Days', price: 799 }
     ]
   },
   {
     id: 'aimbot-main-safe',
     name: 'Aimbot + ESP | Safe',
-    price: 1499,
-    duration: '31 Days',
+    price: 399,
+    duration: '7 Days',
     category: 'mobile',
     features: [
       'Aimbot + Adjustable FOV',
@@ -40,14 +40,15 @@ const mobileProducts: Product[] = [
     subscriptions: [
       { duration: '7 Days', price: 399 },
       { duration: '15 Days', price: 799 },
-      { duration: '31 Days', price: 1499 }
+      { duration: '31 Days', price: 1299 },
+      { duration: '60 Days', price: 1999 }
     ]
   },
   {
     id: 'aimkill-pack',
     name: 'AimKill Pack',
-    price: 1999,
-    duration: '31 Days',
+    price: 499,
+    duration: '7 Days',
     category: 'mobile',
     features: [
       'Aimbot + FOV + AimKill + Fast Gun Switch',
@@ -58,9 +59,10 @@ const mobileProducts: Product[] = [
       'Second Id Safe'
     ],
     subscriptions: [
-      { duration: '7 Days', price: 399 },
-      { duration: '15 Days', price: 799 },
-      { duration: '31 Days', price: 1999 }
+      { duration: '7 Days', price: 499 },
+      { duration: '15 Days', price: 999 },
+      { duration: '31 Days', price: 1499 },
+      { duration: '60 Days', price: 2499 }
     ]
   }
 ];
@@ -69,8 +71,8 @@ const pcProducts: Product[] = [
   {
     id: 'emulator-bypass',
     name: 'AZRON Emulator Bypass',
-    price: 1999,
-    duration: '31 Days',
+    price: 499,
+    duration: '7 Days',
     category: 'pc',
     features: [
       'Anti-Ban Protection',
@@ -81,16 +83,17 @@ const pcProducts: Product[] = [
       '32-bit & 64-bit Support'
     ],
     subscriptions: [
-      { duration: '7 Days', price: 399 },
-      { duration: '15 Days', price: 799 },
-      { duration: '31 Days', price: 1999 }
+      { duration: '7 Days', price: 499 },
+      { duration: '15 Days', price: 999 },
+      { duration: '31 Days', price: 1499 },
+      { duration: '60 Days', price: 2499 }
     ]
   },
   {
     id: 'external-panel',
     name: 'AZRON External',
-    price: 999,
-    duration: '31 Days',
+    price: 399,
+    duration: '7 Days',
     category: 'pc',
     features: [
       'Aimbot Types',
@@ -102,14 +105,15 @@ const pcProducts: Product[] = [
     subscriptions: [
       { duration: '7 Days', price: 399 },
       { duration: '15 Days', price: 799 },
-      { duration: '31 Days', price: 999 }
+      { duration: '31 Days', price: 1299 },
+      { duration: '60 Days', price: 1999 }
     ]
   },
   {
     id: 'combo-panel',
     name: 'AZRON Combo',
-    price: 999,
-    duration: '31 Days',
+    price: 799,
+    duration: '7 Days',
     category: 'pc',
     features: [
       'Aimbot',
@@ -120,9 +124,10 @@ const pcProducts: Product[] = [
       'Streamer Mode'
     ],
     subscriptions: [
-      { duration: '7 Days', price: 399 },
-      { duration: '15 Days', price: 799 },
-      { duration: '31 Days', price: 1999 }
+      { duration: '7 Days', price: 799 },
+      { duration: '15 Days', price: 1299 },
+      { duration: '31 Days', price: 1999 },
+      { duration: '60 Days', price: 2999 }
     ]
   }
 ];
