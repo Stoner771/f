@@ -15,6 +15,10 @@ export interface CheckoutData {
   productName: string;
   price: number;
   duration: string;
+  selectedSubscription?: {
+    duration: string;
+    price: number;
+  };
 }
 
 export interface OrderFormData {

@@ -1,7 +1,7 @@
 import { Product } from '@/types';
 
 interface ProductsProps {
-  onOpenCheckout: (productName: string, price: number, duration: string) => void;
+  onOpenCheckout: (productName: string, price: number, duration: string, selectedSubscription?: {duration: string, price: number}) => void;
 }
 
 const mobileProducts: Product[] = [
@@ -16,6 +16,11 @@ const mobileProducts: Product[] = [
       'Stable & Safe',
       'Main ID Safe',
       'No-Root Needed'
+    ],
+    subscriptions: [
+      { duration: '7 Days', price: 399 },
+      { duration: '15 Days', price: 799 },
+      { duration: '31 Days', price: 499 }
     ]
   },
   {
@@ -50,8 +55,8 @@ const mobileProducts: Product[] = [
       'No-Root Needed'
     ],
     subscriptions: [
-      { duration: '7 Days', price: 699 },
-      { duration: '15 Days', price: 1499 },
+      { duration: '7 Days', price: 399 },
+      { duration: '15 Days', price: 799 },
       { duration: '31 Days', price: 1999 }
     ]
   }
@@ -73,10 +78,9 @@ const pcProducts: Product[] = [
       '32-bit & 64-bit Support'
     ],
     subscriptions: [
-      { duration: '7 Days', price: 699 },
-      { duration: '15 Days', price: 1299 },
-      { duration: '31 Days', price: 1999 },
-      { duration: 'Lifetime', price: 5999 }
+      { duration: '7 Days', price: 399 },
+      { duration: '15 Days', price: 799 },
+      { duration: '31 Days', price: 1999 }
     ]
   },
   {
@@ -93,10 +97,9 @@ const pcProducts: Product[] = [
       'Custom Keybinds'
     ],
     subscriptions: [
-      { duration: '7 Days', price: 299 },
-      { duration: '15 Days', price: 499 },
-      { duration: '31 Days', price: 999 },
-      { duration: 'Lifetime', price: 1999 }
+      { duration: '7 Days', price: 399 },
+      { duration: '15 Days', price: 799 },
+      { duration: '31 Days', price: 999 }
     ]
   },
   {
@@ -114,10 +117,9 @@ const pcProducts: Product[] = [
       'Streamer Mode'
     ],
     subscriptions: [
-      { duration: '7 Days', price: 499 },
-      { duration: '15 Days', price: 999 },
-      { duration: '31 Days', price: 1999 },
-      { duration: 'Lifetime', price: 4999 }
+      { duration: '7 Days', price: 399 },
+      { duration: '15 Days', price: 799 },
+      { duration: '31 Days', price: 1999 }
     ]
   }
 ];
@@ -145,7 +147,7 @@ const getIconForFeature = (feature: string) => {
   return '✨';
 };
 
-function ProductCard({ product, onOpenCheckout }: { product: Product; onOpenCheckout: (name: string, price: number, duration: string) => void }) {
+function ProductCard({ product, onOpenCheckout }: { product: Product; onOpenCheckout: (name: string, price: number, duration: string, selectedSubscription?: {duration: string, price: number}) => void }) {
   return (
     <div className="electric-card p-6 h-full transform hover:scale-105 transition-all duration-300 animate-float">
       <div className="text-center mb-6">
@@ -178,9 +180,18 @@ function ProductCard({ product, onOpenCheckout }: { product: Product; onOpenChec
         <div className="space-y-2 mb-6">
           <div className="text-sm text-gray-400 font-semibold">Subscription Options:</div>
           {product.subscriptions.map((sub, index) => (
-            <div key={index} className="flex justify-between text-sm">
+            <div key={index} className="flex justify-between items-center text-sm p-2 bg-dark-slate/50 rounded-lg border border-electric-blue/20 hover:border-electric-blue/40 transition-colors">
               <span className="text-gray-300">{sub.duration}</span>
-              <span className="text-electric-blue font-semibold">₹{sub.price}</span>
+              <div className="flex items-center space-x-2">
+                <span className="text-electric-blue font-semibold">₹{sub.price}</span>
+                <button 
+                  onClick={() => onOpenCheckout(product.name, sub.price, sub.duration, sub)}
+                  className="bg-electric-blue hover:bg-electric-cyan text-white text-xs py-1 px-3 rounded-full transition-colors"
+                  data-testid={`button-buy-sub-${product.id}-${index}`}
+                >
+                  Buy
+                </button>
+              </div>
             </div>
           ))}
         </div>
@@ -194,7 +205,7 @@ function ProductCard({ product, onOpenCheckout }: { product: Product; onOpenChec
         <svg className="w-4 h-4 inline mr-2" fill="currentColor" viewBox="0 0 20 20">
           <path d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.31-1.243A1 1 0 005 1H3zM16 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM6.5 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"/>
         </svg>
-        Buy Now
+        Buy Now (₹{product.price})
       </button>
     </div>
   );

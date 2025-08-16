@@ -1,6 +1,16 @@
 import { useState } from 'react';
 import { CheckoutData, OrderFormData } from '@/types';
-import qrCodeImage from '@assets/499_1755318983370.png';
+import qr299 from '@assets/299-Photoroom_1755324148525.png';
+import qr399 from '@assets/399-Photoroom_1755324148527.png';
+import qr499 from '@assets/499_1755324148527.png';
+import qr699 from '@assets/699-Photoroom_1755324148528.png';
+import qr799 from '@assets/799-Photoroom_1755324148529.png';
+import qr999 from '@assets/999-Photoroom_1755324148529.png';
+import qr1299 from '@assets/1299-Photoroom_1755324148530.png';
+import qr1499 from '@assets/1499-Photoroom_1755324148530.png';
+import qr1999 from '@assets/1999-Photoroom_1755324148531.png';
+import qr4999 from '@assets/4999-Photoroom_1755324148531.png';
+import qr5999 from '@assets/5999-Photoroom_1755324148532.png';
 
 interface CheckoutModalProps {
   isOpen: boolean;
@@ -25,6 +35,35 @@ export default function CheckoutModal({
   });
 
   const [submitText, setSubmitText] = useState('Submit Order');
+
+  // QR Code mapping based on price
+  const getQRCode = (price: number) => {
+    const qrMap: { [key: number]: string } = {
+      299: qr299,
+      399: qr399,
+      499: qr499,
+      699: qr699,
+      799: qr799,
+      999: qr999,
+      1299: qr1299,
+      1499: qr1499,
+      1999: qr1999,
+      4999: qr4999,
+      5999: qr5999
+    };
+    return qrMap[price] || qr499; // Default to 499 if price not found
+  };
+
+  const downloadQRCode = () => {
+    if (!checkoutData) return;
+    const qrImage = getQRCode(checkoutData.selectedSubscription?.price || checkoutData.price);
+    const link = document.createElement('a');
+    link.href = qrImage;
+    link.download = `AZRON-QR-${checkoutData.selectedSubscription?.price || checkoutData.price}.png`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -99,27 +138,32 @@ export default function CheckoutModal({
             <h4 className="text-xl font-bold text-white mb-2" data-testid="checkout-product-name">
               {checkoutData.productName}
             </h4>
-            <div className="flex justify-between items-center">
+            <div className="flex justify-between items-center mb-2">
               <span className="text-gray-300" data-testid="checkout-duration">
-                {checkoutData.duration}
+                {checkoutData.selectedSubscription?.duration || checkoutData.duration}
               </span>
               <span className="text-2xl font-bold text-electric-blue" data-testid="checkout-price">
-                ₹{checkoutData.price}
+                ₹{checkoutData.selectedSubscription?.price || checkoutData.price}
               </span>
             </div>
+            {checkoutData.selectedSubscription && (
+              <div className="text-sm text-electric-cyan">
+                Selected Plan: {checkoutData.selectedSubscription.duration} - ₹{checkoutData.selectedSubscription.price}
+              </div>
+            )}
           </div>
 
           {/* Payment Instructions */}
           <div className="mb-6 text-center">
             <p className="text-gray-300 mb-4" data-testid="payment-instructions">
-              Scan the QR Code to pay ₹{checkoutData.price}. After payment, upload a screenshot and fill your details.
+              Scan the QR Code to pay ₹{checkoutData.selectedSubscription?.price || checkoutData.price}. After payment, upload a screenshot and fill your details.
             </p>
             
             {/* QR Code Display */}
             <div className="electric-border mx-auto w-fit">
               <div className="electric-content p-4">
                 <img 
-                  src={qrCodeImage} 
+                  src={getQRCode(checkoutData.selectedSubscription?.price || checkoutData.price)} 
                   alt="UPI Payment QR Code" 
                   className="w-64 h-auto mx-auto rounded-lg"
                   data-testid="qr-code-image"
@@ -127,7 +171,20 @@ export default function CheckoutModal({
               </div>
             </div>
             
-            <p className="text-sm text-gray-400 mt-2">UPI Payments Only • azureforex7@okhdfcbank</p>
+            {/* QR Download Button */}
+            <div className="mt-4 space-y-2">
+              <button 
+                onClick={downloadQRCode}
+                className="bg-electric-blue hover:bg-electric-cyan text-white font-semibold py-2 px-6 rounded-full transition-colors inline-flex items-center space-x-2"
+                data-testid="button-download-qr"
+              >
+                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                  <path fillRule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clipRule="evenodd"/>
+                </svg>
+                <span>Download QR Code</span>
+              </button>
+              <p className="text-sm text-gray-400">UPI Payments Only • azureforex7@okhdfcbank</p>
+            </div>
           </div>
 
           {/* Customer Details Form */}

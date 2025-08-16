@@ -6,8 +6,8 @@ export function useCheckout() {
   const [checkoutData, setCheckoutData] = useState<CheckoutData | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const openCheckout = (productName: string, price: number, duration: string) => {
-    setCheckoutData({ productName, price, duration });
+  const openCheckout = (productName: string, price: number, duration: string, selectedSubscription?: {duration: string, price: number}) => {
+    setCheckoutData({ productName, price, duration, selectedSubscription });
     setIsOpen(true);
     document.body.style.overflow = 'hidden';
   };

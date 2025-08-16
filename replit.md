@@ -2,7 +2,7 @@
 
 ## Overview
 
-AZRON Cheats is a premium gaming cheat store application built as a modern e-commerce platform specifically for mobile and PC gaming cheats. The application features a dark-themed, gaming-focused UI with product showcases, secure checkout workflows, and Discord webhook integration for order management. The platform emphasizes safety, reliability, and premium user experience with features like payment screenshot uploads and automated order processing.
+AZRON Cheats is a premium gaming cheat store application built as a modern e-commerce platform specifically for mobile and PC gaming cheats. The application features a dark-themed, gaming-focused UI with product showcases, YouTube video demonstrations, comprehensive subscription options, and price-specific QR code payment system. The platform emphasizes safety, reliability, and premium user experience with features like payment screenshot uploads, QR code downloads, and automated Discord order processing.
 
 ## User Preferences
 
@@ -64,7 +64,12 @@ The application integrates with external services for enhanced functionality:
 
 - **Discord Webhooks**: Automated order notifications with rich embed formatting
 - **File Processing**: Base64 encoding for image handling and storage
-- **Payment Flow**: Screenshot-based payment verification system
+- **Payment System**: 
+  - Price-specific UPI QR codes for amounts ₹299-₹5999
+  - QR code download functionality for customer convenience
+  - Screenshot-based payment verification system
+- **Subscription Management**: Standardized pricing tiers (7 days: ₹399, 15 days: ₹799, 31 days: varies by product)
+- **YouTube Integration**: Product demonstration videos embedded in UI
 - **Email Validation**: Client-side email format validation
 
 ## External Dependencies
