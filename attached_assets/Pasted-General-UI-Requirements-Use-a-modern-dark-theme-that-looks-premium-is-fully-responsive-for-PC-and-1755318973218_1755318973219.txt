@@ -1,0 +1,175 @@
+General UI Requirements:
+
+Use a modern dark theme that looks premium, is fully responsive for PC and mobile.
+
+Attractive cheat store UI with card-style product layouts.
+
+Website sections:
+
+Header: Logo (AZRON Cheats 🐲), navigation links (Home, Products, Contact).
+
+Hero Section: Bold heading “🔥 Premium Cheats for Mobile & PC 🔥” with a call-to-action button (“Buy Now” scrolls to Products section).
+
+Products Section: Show all products in beautiful cards with:
+
+Product Name
+
+Price
+
+Features list
+
+Access duration
+
+Buy Now button that opens a checkout modal.
+
+Products & Pricing:
+
+✅ Mobile Packs
+
+Aimbot & Location Lock
+
+₹499
+
+2 Months Access
+
+📍 Works in selected location
+
+✅ Stable & Safe
+
+🛡 Main ID Safe
+
+📱 No-Root Needed
+
+Single price: ₹499
+
+Aimbot Pack Main ID Safe
+
+₹1499 (31 Days Access)
+
+🎯 Aimbot + Adjustable FOV
+
+👁 ESP (Enemies)
+
+🛡 Anti-Ban
+
+📱 No-Root Needed
+
+Subscriptions:
+
+₹399 – 7 Days
+
+₹799 – 15 Days
+
+₹1499 – 31 Days
+
+AimKill Pack
+
+₹1999 (31 Days Access)
+
+💀 Aimbot + Adjustable FOV + AimKill + Fast Gun Switch
+
+⚡ Speed Hack
+
+👁 ESP (Full Visibility)
+
+🛡 Anti-Ban
+
+📱 No-Root Needed
+
+Subscriptions:
+
+₹699 – 7 Days
+
+₹1499 – 15 Days
+
+₹1999 – 31 Days
+
+✅ PC Packs
+
+AZRON Emulator Bypass
+
+Features: Anti-Ban, ADB Bypass, Lobby Bypass, Streamer Mode, Internet Block/Unblock
+
+Supported: 32-bit & 64-bit Emulators
+
+Prices: ₹699 (7 Days), ₹1299 (15 Days), ₹1999 (31 Days), ₹5999 (Lifetime)
+
+AZRON External Panel
+
+Features: Aimbot Types, Sniper Settings, Chams Menu, RGB ESP, Keybinds
+
+Prices: ₹299 (7 Days), ₹499 (15 Days), ₹999 (31 Days), ₹1999 (Lifetime)
+
+AZRON Combo Panel
+
+Features: Aimbot, ESP, Speed Hack, Telekill, Ghost Hack, Streamer Mode
+
+Prices: ₹299 (7 Days), ₹499 (15 Days), ₹999 (31 Days), ₹1999 (Lifetime)
+
+Payment System:
+
+UPI Payments only.
+
+Show QR Code everywhere during checkout. Use this image:
+(Upload /mnt/data/499.png as the main QR image)
+
+Price should be visible with each product.
+
+After scanning and paying:
+
+User must upload payment screenshot.
+
+Provide form fields: Name, Phone Number, Email.
+
+Submit button sends all details + screenshot to this Discord webhook:
+
+https://discord.com/api/webhooks/1406133539992506398/tOHFo3_raBARGYPzT9xITJqzfOWL9tx9UBOgScflwQxeYs3LJsYtt9zOz3BYvBTUlr1A
+
+
+Only process order if screenshot is uploaded.
+
+Checkout Modal:
+
+Show product name, price, and instructions:
+
+“Scan the QR Code to pay ₹[amount]. After payment, upload a screenshot and fill your details.”
+
+Fields:
+
+Name (text)
+
+Phone Number (number)
+
+Email (email)
+
+Screenshot Upload (file)
+
+After submitting, send all data to Discord webhook including:
+
+Product Name
+
+Price
+
+Customer Name
+
+Phone Number
+
+Email
+
+Uploaded Screenshot
+
+Extra:
+
+Add footer: “© 2025 AZRON Cheats 🐲 | Safe & Secure”
+
+Smooth animations for buttons and hover effects.
+
+Use Tailwind CSS for styling.
+
+Important:
+
+The design should look professional & premium.
+
+Fully functional with checkout, screenshot upload, Discord webhook integration.
+
+Optimize for mobile and desktop.
